@@ -1,0 +1,28 @@
+loaded cached measurements
+cells: train 2833, val 608, test 608
+logreg         C=0.1     val acc 0.839  val macro F1 0.838  (0s)
+logreg         C=10      val acc 0.845  val macro F1 0.845  (0s)
+/home/ikrame/anaconda3/envs/practice_ai/lib/python3.11/site-packages/sklearn/svm/_base.py:239: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+svm            C=1       val acc 0.908  val macro F1 0.908  (0s)
+/home/ikrame/anaconda3/envs/practice_ai/lib/python3.11/site-packages/sklearn/svm/_base.py:239: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+svm            C=10      val acc 0.921  val macro F1 0.921  (0s)
+random-forest  depth=12  val acc 0.905  val macro F1 0.905  (1s)
+random-forest  full      val acc 0.901  val macro F1 0.901  (1s)
+boosting       hist      val acc 0.916  val macro F1 0.917  (2s)
+knn            k=5       val acc 0.885  val macro F1 0.885  (0s)
+knn            k=15      val acc 0.882  val macro F1 0.881  (0s)
+/home/ikrame/anaconda3/envs/practice_ai/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (600) reached and the optimization hasn't converged yet.
+  warnings.warn(
+mlp            hidden=64 val acc 0.934  val macro F1 0.934  (3s)
+
+family-best models, scored once on the test split:
+boosting       hist      val F1 0.917 | test acc 0.905  test macro F1 0.905
+knn            k=5       val F1 0.885 | test acc 0.873  test macro F1 0.873
+logreg         C=10      val F1 0.845 | test acc 0.850  test macro F1 0.850
+mlp            hidden=64 val F1 0.934 | test acc 0.929  test macro F1 0.930
+random-forest  depth=12  val F1 0.905 | test acc 0.906  test macro F1 0.905
+svm            C=10      val F1 0.921 | test acc 0.924  test macro F1 0.924
+
+saved probabilities to reports/zoo/

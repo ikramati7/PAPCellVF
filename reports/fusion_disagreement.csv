@@ -1,0 +1,5 @@
+rule,disagreement_cells,correct,fraction,network_weight
+average,102,77,0.7549019607843137,0.4
+weighted-average,102,76,0.7450980392156863,0.4
+product,102,78,0.7647058823529411,0.4
+max-confidence,102,73,0.7156862745098039,0.4

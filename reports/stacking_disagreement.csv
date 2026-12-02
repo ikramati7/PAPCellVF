@@ -1,0 +1,4 @@
+model,disagreement_cells,correct,fraction
+mlp,102,71,0.696078431372549
+product,102,78,0.7647058823529411
+stacker,102,75,0.7352941176470589
