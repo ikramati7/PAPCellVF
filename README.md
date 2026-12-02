@@ -28,6 +28,19 @@ SIPaKMeD (Plissiti et al., 2018): 4,049 isolated cervical cells from Pap-smear i
 
 These labels are not cancer stages. The project does not diagnose cancer.
 
+## Results
+
+The four systems were scored once on the frozen test split. The gate does not beat the plain average.
+
+| Model | Test accuracy | Test macro F1 |
+| --- | ---: | ---: |
+| Measurements | 0.855 | 0.855 |
+| Network | 0.855 | 0.855 |
+| Average | 0.895 | 0.894 |
+| Gate | 0.888 | 0.888 |
+
+On 117 test cells the measurement model and the network chose different classes. The average was right on 76. The gate was right on 72. The hypothesis does not hold on this run. The gate weight still moves, from 0.005 to 0.997 with a mean of 0.675, so the gate is not a copy of either model. Per-class scores and the limit of this gap are in [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md).
+
 ## Repository layout
 
 | Path | Role |
@@ -35,8 +48,9 @@ These labels are not cancer stages. The project does not diagnose cancer.
 | `docs/PLAN.md` | Literature review, method, checks, and the two-week schedule |
 | `docs/MODEL_CARD.md` | What the study is allowed to claim |
 | `scripts/prepare_split.py` | Class counts and the frozen split |
+| `scripts/train_models.py` | Measurement model, network, average, and gate |
 | `data/` | Local SIPaKMeD download (not committed) and `split.csv` |
-| `reports/` | Scores, filled after the test run |
+| `reports/` | Test scores, disagreement table, and the gate confusion matrix |
 | `tests/` | Checks that the package imports |
 
 ## References
