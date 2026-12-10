@@ -14,6 +14,7 @@ data/raw/*
 data/processed/*
 !data/processed/.gitkeep
 !data/processed/split.csv
+!data/processed/herlev_split.csv
 *.h5
 *.hdf5
 *.pt

@@ -1,0 +1,15 @@
+review_budget,class,reviewed_cells,class_cells_in_test,share_of_review_set,share_of_class_reviewed
+0.1,normal_superficial,0,11,0.0,0.0
+0.1,normal_intermediate,0,10,0.0,0.0
+0.1,normal_columnar,0,15,0.0,0.0
+0.1,light_dysplastic,4,27,0.2857142857142857,0.14814814814814814
+0.1,moderate_dysplastic,5,22,0.35714285714285715,0.22727272727272727
+0.1,severe_dysplastic,3,30,0.21428571428571427,0.1
+0.1,carcinoma_in_situ,2,22,0.14285714285714285,0.09090909090909091
+0.2,normal_superficial,0,11,0.0,0.0
+0.2,normal_intermediate,0,10,0.0,0.0
+0.2,normal_columnar,2,15,0.07407407407407407,0.13333333333333333
+0.2,light_dysplastic,4,27,0.14814814814814814,0.14814814814814814
+0.2,moderate_dysplastic,7,22,0.25925925925925924,0.3181818181818182
+0.2,severe_dysplastic,10,30,0.37037037037037035,0.3333333333333333
+0.2,carcinoma_in_situ,4,22,0.14814814814814814,0.18181818181818182

@@ -1,0 +1,2 @@
+measurement_model,network_epoch,network_weight,review_rule
+mlp,12,0.4,weighted-average

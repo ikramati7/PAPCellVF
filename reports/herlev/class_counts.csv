@@ -1,0 +1,8 @@
+class_name,found,expected
+normal_superficial,74,74
+normal_intermediate,70,70
+normal_columnar,98,98
+light_dysplastic,182,182
+moderate_dysplastic,146,146
+severe_dysplastic,197,197
+carcinoma_in_situ,150,150
