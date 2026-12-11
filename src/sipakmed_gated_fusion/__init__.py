@@ -1,4 +1,4 @@
-"""SIPaKMeD gated fusion study.
+"""PAPCellVF study.
 
 Training code is added day by day, following docs/PLAN.md.
 """

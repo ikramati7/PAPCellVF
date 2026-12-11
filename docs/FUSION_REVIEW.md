@@ -1,6 +1,6 @@
 # Fusion review: which fusion rule wins?
 
-Seven-day extension of the SIPaKMeD gated-fusion study.
+Seven-day extension of the PAPCellVF study.
 Research study, not a diagnosis.
 
 ## 1. Where the first study ended

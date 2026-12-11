@@ -1,6 +1,6 @@
 # Plan, literature review, and work
 
-SIPaKMeD gated fusion. Two weeks. One frozen split. Public GitHub study.
+PAPCellVF. Two weeks. One frozen split. Public GitHub study.
 
 ## 1. What SIPaKMeD is
 

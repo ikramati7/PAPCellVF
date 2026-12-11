@@ -1,6 +1,6 @@
-# SIPaKMeD gated fusion
+# PAPCellVF
 
-**Research study — not a diagnosis.**
+**Pap Cell View Fusion** — research study, not a diagnosis.
 
 A measurement model and a small image network each assign a Pap-smear cell to one of five classes. The study asks whether mixing the two answers is better than either model alone: first with a sigmoid gate, then with fixed fusion rules and a stacking model.
 
