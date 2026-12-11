@@ -12,8 +12,6 @@ Also scores MLP, network, and the product rule on the same test cells
 so you can compare.
 
 Run:
-    conda activate practice_ai
-    cd /data_sde/ikrame/SIPaKMeD
     python scripts/stacking.py
 """
 

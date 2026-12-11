@@ -8,7 +8,6 @@ The review curve uses the fixed rule with the best validation macro F1.
 The 10% and 20% review budgets are fixed in advance.
 
 Run:
-    conda activate practice_ai
     python scripts/prepare_herlev.py
     python scripts/herlev_study.py
 """

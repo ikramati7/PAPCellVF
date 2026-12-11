@@ -11,8 +11,7 @@ weighted-average w * network + (1-w) * MLP, w chosen on validation F1
 product          row-normalised elementwise product of the two probability vectors
 max-confidence   for each cell, keep the model whose top probability is higher
 
-Run inside practice_ai:
-    conda activate practice_ai
+Run:
     python scripts/fusion_rules.py
 """
 

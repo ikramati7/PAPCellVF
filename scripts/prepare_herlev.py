@@ -8,7 +8,6 @@ Download, if data/raw/smear2005.zip is not there yet:
     https://mde-lab.aegean.gr/images/stories/docs/smear2005.zip
 
 Run:
-    conda activate practice_ai
     python scripts/prepare_herlev.py
 """
 

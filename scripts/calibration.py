@@ -12,7 +12,6 @@ measurement logistic regression, which is the procedure in
 scripts/train_models.py.
 
 Run:
-    conda activate practice_ai
     python scripts/calibration.py
 """
 

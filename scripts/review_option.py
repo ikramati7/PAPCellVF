@@ -6,7 +6,6 @@ that remain. The curve is the test split. Two review budgets, 10% and
 20% of cells, are fixed in advance and are not chosen from the test scores.
 
 Run:
-    conda activate practice_ai
     python scripts/review_option.py
 """
 

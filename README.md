@@ -101,11 +101,13 @@ On both public sets, a **fixed** fusion rule was enough. The learned stacker did
 
 ## How to reproduce
 
-```text
-conda activate practice_ai
-cd /path/to/SIPaKMeD
+Use any Python 3.10+ environment with the dependencies in `pyproject.toml` (and `torch` for the network steps). Example:
 
-# SIPaKMeD (images in data/raw/, already split)
+```text
+cd /path/to/PAPCellVF
+python -m pip install -e ".[train,dev]"
+
+# SIPaKMeD (put isolated-cell images under data/raw/ first)
 python scripts/prepare_split.py
 python scripts/train_models.py
 python scripts/model_zoo.py
@@ -121,6 +123,8 @@ python scripts/herlev_study.py
 
 Dataset download notes are in [`data/README.md`](data/README.md). Do not commit the raw images.
 
+Trained network weights (`*.pt`) are **not** shipped in this repository. The CSV scores and probability files under `reports/` are enough to read the published tables. To regenerate weights, run `scripts/train_models.py` and `scripts/herlev_study.py`.
+
 ## Repository layout
 
 | Path | Role |
@@ -130,10 +134,12 @@ Dataset download notes are in [`data/README.md`](data/README.md). Do not commit 
 | `docs/MODEL_CARD.md` | What the study is allowed to claim |
 | `docs/figures/` | Reliability and review plots (SIPaKMeD and Herlev) |
 | `scripts/` | Split, training, zoo, fusion, stacking, calibration, review, Herlev |
+| `src/papcellvf/` | Installable package (`pip install -e .`) |
 | `data/` | Downloads (not committed) and frozen splits |
 | `reports/` | SIPaKMeD scores and plots |
 | `reports/herlev/` | Herlev scores and review plot |
 | `tests/` | Package smoke check |
+| `.github/workflows/ci.yml` | Pytest on push and pull request |
 
 ## References
 

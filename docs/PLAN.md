@@ -1,6 +1,6 @@
 # Plan, literature review, and work
 
-PAPCellVF. Two weeks. One frozen split. Public GitHub study.
+PAPCellVF. Two weeks. One frozen split. GitHub repository: [ikramati7/PAPCellVF](https://github.com/ikramati7/PAPCellVF).
 
 ## 1. What SIPaKMeD is
 
@@ -100,7 +100,7 @@ Do these before trusting a score.
 | 5–7 | Train the small network and stop it with the validation loss | The chosen epoch is recorded |
 | 8–9 | Add the average and the gate. Run all four on the test set once | Four macro-F1 numbers are saved |
 | 10–11 | Confusion matrices, disagreement table, gate-weight plot | The hypothesis is answered in one paragraph |
-| 12–14 | Clean the code, fill the model card, push the repository | A visitor can see the question, the four scores, and the limit |
+| 12–14 | Clean the code, fill the model card, push the repository | A visitor can open [PAPCellVF](https://github.com/ikramati7/PAPCellVF), see the question, the scores, and the limit |
 
 ## 9. What this study does not claim
 

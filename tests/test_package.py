@@ -1,4 +1,4 @@
-from sipakmed_gated_fusion import __version__
+from papcellvf import __version__
 
 
 def test_version():
