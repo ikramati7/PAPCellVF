@@ -73,6 +73,54 @@ Accuracy on the kept cells rises as that budget grows. All 608 test cells: accur
 
 The reviewed cells concentrate on koilocytotic cells. That class is 124 of 608 test cells (20%), but 22 of the 61 cells in the 10% review set (36%) and 45 of the 122 cells in the 20% review set (37%). Metaplastic cells are only mildly over-represented (13 of 61, and 27 of 122). Parabasal cells are rarely marked for review (4 of 61). The model's confidence is informative on this split, and the hard class in the confusion matrix is the class sent to review.
 
+### Second dataset: Herlev
+
+The same fusion recipe was repeated on the public Herlev 2005 set (Jantzen et al.): 917 cells, seven classes, frozen split in `data/processed/herlev_split.csv` (643 train, 137 validation, 137 test). This is a protocol check, not the classic Herlev 20 nucleus/cytoplasm-feature benchmark.
+
+Scripts: `scripts/prepare_herlev.py`, `scripts/herlev_study.py`. Scores: `reports/herlev/`.
+
+| Model | Test accuracy | Test macro F1 |
+| --- | ---: | ---: |
+| MLP | 0.591 | 0.638 |
+| Network | 0.321 | 0.295 |
+| Average | 0.620 | 0.651 |
+| Weighted average | 0.599 | 0.644 |
+| Product | 0.620 | 0.648 |
+| Max-confidence | 0.599 | 0.644 |
+| Stacker | 0.577 | 0.610 |
+
+On 93 test cells where the MLP and the network disagree, the average and the product rule are right on 57, and the stacker on 51. **H1 fails again:** the learned stacker does not beat the fixed rules.
+
+The image network barely learned on this small seven-class set (macro F1 0.295), so fusion stays close to the MLP. Absolute accuracy is much lower than on SIPaKMeD; that is expected for this protocol and is not a claim against published Herlev 20-feature results (~92% for seven classes in Jantzen/Norup).
+
+**H2 holds weakly.** Validation chose the weighted average for the review curve. Accuracy rises from 0.599 on all 137 test cells to 0.618 after reviewing 10%, and to 0.645 after reviewing 20%. The plot is [`docs/figures/herlev_risk_coverage.png`](docs/figures/herlev_risk_coverage.png).
+
+## Bottom line
+
+On both public sets, a **fixed** fusion rule was enough. The learned stacker did not win. The review option raised accuracy on the kept cells. This repository reports that comparison with its limits. It does not claim a screening test.
+
+## How to reproduce
+
+```text
+conda activate practice_ai
+cd /path/to/SIPaKMeD
+
+# SIPaKMeD (images in data/raw/, already split)
+python scripts/prepare_split.py
+python scripts/train_models.py
+python scripts/model_zoo.py
+python scripts/fusion_rules.py
+python scripts/stacking.py
+python scripts/calibration.py
+python scripts/review_option.py
+
+# Herlev (download smear2005.zip into data/raw/ first)
+python scripts/prepare_herlev.py
+python scripts/herlev_study.py
+```
+
+Dataset download notes are in [`data/README.md`](data/README.md). Do not commit the raw images.
+
 ## Repository layout
 
 | Path | Role |
@@ -80,22 +128,24 @@ The reviewed cells concentrate on koilocytotic cells. That class is 124 of 608 t
 | `docs/PLAN.md` | Literature review, method, checks, and the two-week schedule |
 | `docs/FUSION_REVIEW.md` | The fusion extension and the two hypotheses |
 | `docs/MODEL_CARD.md` | What the study is allowed to claim |
-| `docs/figures/` | Reliability diagram and the review curve |
-| `scripts/` | Split, training, model zoo, fusion rules, stacking, calibration, review |
-| `data/` | SIPaKMeD download (not committed) and the frozen split |
-| `reports/` | Scores, probability files, and the two plots |
-| `tests/` | Checks that the split and the class counts stay valid |
+| `docs/figures/` | Reliability and review plots (SIPaKMeD and Herlev) |
+| `scripts/` | Split, training, zoo, fusion, stacking, calibration, review, Herlev |
+| `data/` | Downloads (not committed) and frozen splits |
+| `reports/` | SIPaKMeD scores and plots |
+| `reports/herlev/` | Herlev scores and review plot |
+| `tests/` | Package smoke check |
 
 ## References
 
 1. Plissiti, M. E., Dimitrakopoulos, P., Sfikas, G., Nikou, C., Krikoni, O., & Charchanti, A. (2018). Sipakmed: A new dataset for feature and image based classification of normal and pathological cervical cells in Pap smear images. *IEEE International Conference on Image Processing (ICIP)*. https://doi.org/10.1109/ICIP.2018.8451588
 2. Win, K. P., Kitjaidure, Y., Hamamoto, K., & Myo Aung, T. (2020). Computer-assisted screening for cervical cancer using digital image processing of Pap smear images. *Applied Sciences, 10*(5), 1800. https://doi.org/10.3390/app10051800
 3. Manna, A., Kundu, R., Kaplun, D., Sinitca, A., & Sarkar, R. (2021). A fuzzy rank-based ensemble of CNN models for classification of cervical cytology. *Scientific Reports, 11*, 14538. https://doi.org/10.1038/s41598-021-93783-8
+4. Jantzen, J., Norup, J., Dounias, G., & Bjerregaard, B. (2005). Pap-smear benchmark data for pattern classification. *Proc. NiSIS*. Herlev data: https://mde-lab.aegean.gr/index.php/downloads/
 
 ## Disclaimer
 
-Research and education only. **Not** a medical device. **Not** for diagnosis or treatment decisions. SIPaKMeD stays under its original terms. Do not commit the images.
+Research and education only. **Not** a medical device. **Not** for diagnosis or treatment decisions. SIPaKMeD and Herlev stay under their original terms. Do not commit the images.
 
 ## License
 
-MIT (code). The dataset remains under its original terms.
+MIT (code). The datasets remain under their original terms.

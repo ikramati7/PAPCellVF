@@ -96,12 +96,22 @@ Both outcomes are published in the README.
 - `reports/risk_coverage.png` for the review option
 - One README paragraph per hypothesis
 
-## 7. What this study does not claim
+## 7. Second dataset (Herlev) — done
+
+The same fusion recipe was run on Herlev 2005 (`scripts/prepare_herlev.py`,
+`scripts/herlev_study.py`, scores in `reports/herlev/`). Stacking did **not**
+win there either: on 93 disagreement cells the average and product rule are
+right on 57 and the stacker on 51. Absolute accuracy is lower (best macro F1
+0.651) because the small network barely learned. The review option still
+raises accuracy weakly (0.599 → 0.645 at 20% reviewed). Full numbers are in
+the repository README and the model card.
+
+## 8. What this study does not claim
 
 It does not claim a state-of-the-art accuracy, and it does not claim a
-screening test. It becomes a paper only if the stacking win and the
-review-option behaviour repeat on a second public dataset such as
-Herlev. That second dataset is outside this week.
+screening test. Stacking did not win on SIPaKMeD or on Herlev. The
+publishable claim is the comparison itself: on both sets a fixed rule was
+enough, and the review option raised accuracy on the kept cells.
 
 ## References
 

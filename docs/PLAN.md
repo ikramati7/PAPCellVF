@@ -104,4 +104,4 @@ Do these before trusting a score.
 
 ## 9. What this study does not claim
 
-It does not claim a new state-of-the-art accuracy. It does not claim a screening test. It becomes a paper only if the gate wins by a clear margin on this split and the same win appears on a second public set, such as Herlev. That second dataset is outside these two weeks.
+It does not claim a new state-of-the-art accuracy. It does not claim a screening test. On this SIPaKMeD split the gate did not beat the plain average. The fusion extension and the Herlev repeat are documented in `docs/FUSION_REVIEW.md` and the repository README: stacking also failed to beat fixed rules on both sets.

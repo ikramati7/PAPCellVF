@@ -1,10 +1,10 @@
 # Model card
 
-Status: **scored** on the frozen split of 608 test cells. The fusion extension used that same split. No test cell was used to choose a model, a weight, or a temperature.
+Status: **scored** on the frozen SIPaKMeD test split (608 cells) and on the frozen Herlev test split (137 cells). No test cell was used to choose a model, a weight, a temperature, or a review budget.
 
 ## What this is
 
-A study of five Pap-smear cell types in SIPaKMeD. Two models see different evidence. One uses colour and size measurements. A small convolutional network uses the photograph. Later runs mix those two probability vectors with a sigmoid gate, with fixed fusion rules, and with a stacking logistic regression.
+A study of Pap-smear cell types. Two models see different evidence. One uses colour and size measurements. A small convolutional network uses the photograph. Their probability vectors are mixed with a sigmoid gate, with fixed fusion rules, and with a stacking logistic regression. The same recipe is repeated on Herlev as a second public set.
 
 ## What this is not
 
@@ -12,6 +12,7 @@ A study of five Pap-smear cell types in SIPaKMeD. Two models see different evide
 - Not a medical device.
 - Not a whole-slide reader.
 - Not the 5-fold experiment in Plissiti et al. (2018).
+- Not the classic Herlev 20 nucleus/cytoplasm-feature benchmark in Jantzen et al. (2005).
 
 ## Intended use
 
@@ -19,15 +20,17 @@ Education and a public methods check: when the two models disagree, does a learn
 
 ## Data
 
-SIPaKMeD, 4,049 isolated cells, five classes. One stratified 70 / 15 / 15 split is saved in `data/processed/split.csv` (2,833 train, 608 validation, 608 test).
+**SIPaKMeD**, 4,049 isolated cells, five classes. Split: `data/processed/split.csv` (2,833 train, 608 validation, 608 test).
+
+**Herlev 2005**, 917 isolated cells, seven classes. Split: `data/processed/herlev_split.csv` (643 train, 137 validation, 137 test).
 
 ## Metrics
 
 Primary: macro F1 on the held-out test split.
 
-Also report accuracy, per-class F1, expected calibration error, and the disagreement subset: cells where the measurement model and the network predict different classes.
+Also report accuracy, per-class F1, expected calibration error (SIPaKMeD), and the disagreement subset: cells where the measurement model and the network predict different classes.
 
-## Results
+## Results — SIPaKMeD
 
 ### Gate and average
 
@@ -83,14 +86,32 @@ The product rule, which had the best test macro F1, is the fused model. From `re
 | 20% | 122 | 486 | 0.986 |
 | half | 304 | 304 | 1.000 |
 
-Koilocytotic cells are 20% of the test split and 36% of the 10% review set (22 of 61). At the 20% budget they are 45 of 122. The review hypothesis holds on this split: accuracy on the kept cells rises, and the cells marked for review concentrate on the hard class. The curve is `docs/figures/risk_coverage.png`.
+Koilocytotic cells are 20% of the test split and 36% of the 10% review set (22 of 61). At the 20% budget they are 45 of 122. The review hypothesis holds on this split. The curve is `docs/figures/risk_coverage.png`.
+
+## Results — Herlev
+
+Same measurement zoo, same small network recipe, same fixed rules, same stacking. Scores are in `reports/herlev/`. Chosen settings (`run_notes.csv`): measurement model MLP, network epoch 12, network weight 0.4, review rule weighted-average.
+
+| Model | Test accuracy | Test macro F1 |
+| --- | ---: | ---: |
+| MLP | 0.591 | 0.638 |
+| Network | 0.321 | 0.295 |
+| Average | 0.620 | 0.651 |
+| Weighted average | 0.599 | 0.644 |
+| Product | 0.620 | 0.648 |
+| Max-confidence | 0.599 | 0.644 |
+| Stacker | 0.577 | 0.610 |
+
+On 93 disagreement cells, average and product are right on 57, the stacker on 51. H1 fails again. The network did not become a useful second view (macro F1 0.295), so absolute accuracy stays far below SIPaKMeD and far below the classic Herlev linear baseline on 20 segmented features.
+
+Review option (weighted average): accuracy 0.599 on all cells, 0.618 after reviewing 10%, 0.645 after reviewing 20%. Curve: `docs/figures/herlev_risk_coverage.png`.
 
 ## Limits
 
-A small network trained from scratch is not expected to match the 95.35% CNN accuracy reported by Plissiti et al. (2018). Their number is 5-fold accuracy. This study reports macro F1 on one split.
+A small network trained from scratch is not expected to match the 95.35% CNN accuracy reported by Plissiti et al. (2018). Their number is 5-fold accuracy. This study reports macro F1 on one split per dataset.
 
-The gate's loss to the average is 4 cells out of 117. The stacker's loss to the product rule is 3 cells out of 102, and one point of macro F1 on the full test split. Both gaps are small. They are large enough that this split does not support a learned mix over a fixed rule.
+The gate's loss to the average is 4 cells out of 117 on SIPaKMeD. The stacker's loss to the product rule is 3 cells out of 102. On Herlev the stacker's loss to the average is 6 cells out of 93. The gaps are small in count but consistent: this study does not support a learned mix over a fixed rule.
 
-The review curve is the same test split. The 10% and 20% budgets were set in `scripts/review_option.py` before that curve was read. A second dataset, such as Herlev, is outside this study.
+Herlev used the SIPaKMeD measurement recipe (12 crude photo features), not the 20 nucleus/cytoplasm features of Jantzen et al. Do not compare 0.620 accuracy with their ~92% seven-class linear result.
 
 Class labels come from the dataset authors. This repository does not add a pathologist review.
